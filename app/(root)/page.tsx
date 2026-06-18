@@ -1,9 +1,13 @@
-"use client";
-
 import React from 'react';
 import { CreditCard, Activity, ArrowUpRight, ArrowDownRight, Wallet, Bell, Search, Menu, User, Settings } from 'lucide-react';
+import { getLoggedInUser } from '@/lib/actions/user.actions';
+import { redirect } from 'next/navigation';
 
-export default function Home() {
+export default async function Home() {
+  const loggedIn = await getLoggedInUser();
+
+  if(!loggedIn) redirect('/sign-in');
+
   return (
     <div className="flex min-h-screen bg-background text-white overflow-hidden font-sans">
       
@@ -47,7 +51,7 @@ export default function Home() {
             </div>
           </div>
           <div className="flex-1">
-            <p className="text-14 font-bold">Inioluwa J.</p>
+            <p className="text-14 font-bold">{loggedIn?.first_name || 'User'} {loggedIn?.last_name || ''}</p>
             <p className="text-12 text-gray-500">Premium Member</p>
           </div>
         </div>
@@ -62,7 +66,7 @@ export default function Home() {
         {/* Header */}
         <header className="flex items-center justify-between p-6 lg:px-10 py-6 glassmorphism border-b border-white/5 sticky top-0 z-10">
           <div>
-            <h2 className="text-26 font-bold">Welcome back, Inioluwa</h2>
+            <h2 className="text-26 font-bold">Welcome back, {loggedIn?.first_name || 'Inioluwa'}</h2>
             <p className="text-gray-500 text-14">Access & manage your account and transactions efficiently.</p>
           </div>
           
